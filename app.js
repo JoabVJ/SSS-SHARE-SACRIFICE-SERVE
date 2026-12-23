@@ -7,7 +7,9 @@ if (anioSpan) anioSpan.textContent = new Date().getFullYear();
 const categorias = ["Todos", ...new Set(PRODUCTOS.map((p) => p.categoria))];
 let categoriaActiva = "Todos";
 
-const indiceFoto = {};
+// Estado del modal
+let productoActual = null;
+let fotoModalIdx = 0;
 
 function renderFiltros() {
   filtrosContainer.innerHTML = categorias
@@ -30,20 +32,6 @@ function renderFiltros() {
   });
 }
 
-function cambiarFoto(id, direccion) {
-  const prod = PRODUCTOS.find((p) => p.id === id);
-  const fotos = prod.imagenes || [prod.imagen];
-  if (fotos.length <= 1) return;
-
-  const actual = indiceFoto[id] || 0;
-  indiceFoto[id] = (actual + direccion + fotos.length) % fotos.length;
-
-  const img = document.getElementById(`img-${id}`);
-  const contador = document.getElementById(`contador-${id}`);
-  if (img) img.src = fotos[indiceFoto[id]];
-  if (contador) contador.textContent = `${indiceFoto[id] + 1} / ${fotos.length}`;
-}
-
 function renderProductos() {
   const lista =
     categoriaActiva === "Todos"
@@ -53,25 +41,17 @@ function renderProductos() {
   grid.innerHTML = lista
     .map((p) => {
       const agotado = p.stock <= 0;
-      const fotos = p.imagenes || [p.imagen];
-      const idx = indiceFoto[p.id] || 0;
-      const mensaje = encodeURIComponent(
-        `Hola! Me interesa: ${p.nombre} ($${p.precio.toLocaleString("es-CL")}). ¿Tienes disponibilidad?`
-      );
+      const portada = p.imagenes?.[0] || p.imagen;
 
       return `
-      <article class="card">
+      <article class="card card-clickable" onclick="abrirModal('${p.id}')">
         <div>
           <div class="card-img-wrap">
-            <img id="img-${p.id}" src="${fotos[idx]}" alt="${p.nombre}" class="card-img" loading="lazy" />
+            <img src="${portada}" alt="${p.nombre}" class="card-img" loading="lazy" />
             ${agotado ? '<span class="badge-agotado">Agotado</span>' : ""}
             ${
-              fotos.length > 1
-                ? `
-                <button class="carousel-btn prev" onclick="cambiarFoto('${p.id}', -1)" aria-label="Foto anterior">‹</button>
-                <button class="carousel-btn next" onclick="cambiarFoto('${p.id}', 1)" aria-label="Foto siguiente">›</button>
-                <span id="contador-${p.id}" class="carousel-counter">${idx + 1} / ${fotos.length}</span>
-                `
+              p.imagenes?.length > 1
+                ? `<span class="carousel-counter">${p.imagenes.length} fotos</span>`
                 : ""
             }
           </div>
@@ -86,18 +66,109 @@ function renderProductos() {
         </div>
         <div class="card-footer">
           <span class="card-price">$${p.precio.toLocaleString("es-CL")}</span>
-          <a 
-            href="${agotado ? "#" : `https://wa.me/${WHATSAPP_NUMBER}?text=${mensaje}`}"
-            target="${agotado ? "_self" : "_blank"}"
-            rel="noopener noreferrer"
-            class="btn-ws ${agotado ? "disabled" : ""}">
-            ${agotado ? "Agotado" : "Pedir"}
-          </a>
+          <span class="btn-ws">Ver detalles</span>
         </div>
       </article>`;
     })
     .join("");
 }
+
+function abrirModal(id) {
+  productoActual = PRODUCTOS.find((p) => p.id === id);
+  if (!productoActual) return;
+
+  fotoModalIdx = 0;
+  const agotado = productoActual.stock <= 0;
+  const mensaje = encodeURIComponent(
+    `Hola! Me interesa: ${productoActual.nombre} ($${productoActual.precio.toLocaleString("es-CL")}). ¿Tienes disponibilidad?`
+  );
+
+  document.getElementById("modal-cat").textContent = productoActual.categoria;
+  document.getElementById("modal-title").textContent = productoActual.nombre;
+  document.getElementById("modal-price").textContent = `$${productoActual.precio.toLocaleString("es-CL")}`;
+  document.getElementById("modal-desc").textContent = productoActual.descripcion;
+  document.getElementById("modal-stock").textContent = agotado
+    ? "Sin stock por ahora"
+    : `Disponibles: ${productoActual.stock}`;
+
+  const specsList = document.getElementById("modal-specs");
+  specsList.innerHTML = (productoActual.specs || [])
+    .map((s) => `<li>${s}</li>`)
+    .join("");
+
+  const btnWs = document.getElementById("modal-ws");
+  btnWs.href = agotado ? "#" : `https://wa.me/${WHATSAPP_NUMBER}?text=${mensaje}`;
+  btnWs.textContent = agotado ? "Agotado" : "Pedir por WhatsApp";
+  btnWs.classList.toggle("disabled", agotado);
+
+  actualizarFotoModal();
+
+  const modal = document.getElementById("modal-producto");
+  modal.classList.add("open");
+  modal.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+}
+
+function cerrarModal() {
+  const modal = document.getElementById("modal-producto");
+  modal.classList.remove("open");
+  modal.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+}
+
+function cambiarFotoModal(direccion) {
+  if (!productoActual) return;
+  const fotos = productoActual.imagenes || [productoActual.imagen];
+  if (fotos.length <= 1) return;
+
+  fotoModalIdx = (fotoModalIdx + direccion + fotos.length) % fotos.length;
+  actualizarFotoModal();
+}
+
+function irAFotoModal(idx) {
+  fotoModalIdx = idx;
+  actualizarFotoModal();
+}
+
+function actualizarFotoModal() {
+  const fotos = productoActual.imagenes || [productoActual.imagen];
+  const img = document.getElementById("modal-img");
+  const contador = document.getElementById("modal-contador");
+  const prevBtn = document.getElementById("modal-prev");
+  const nextBtn = document.getElementById("modal-next");
+  const thumbs = document.getElementById("modal-thumbs");
+
+  img.src = fotos[fotoModalIdx];
+  img.alt = `${productoActual.nombre} - Foto ${fotoModalIdx + 1}`;
+
+  const varias = fotos.length > 1;
+  prevBtn.style.display = varias ? "flex" : "none";
+  nextBtn.style.display = varias ? "flex" : "none";
+  contador.textContent = varias ? `${fotoModalIdx + 1} / ${fotos.length}` : "";
+
+  thumbs.innerHTML = varias
+    ? fotos
+        .map(
+          (src, i) => `
+          <img 
+            src="${src}" 
+            alt="Miniatura ${i + 1}" 
+            class="thumb ${i === fotoModalIdx ? "activa" : ""}" 
+            onclick="irAFotoModal(${i})" 
+          />`
+        )
+        .join("")
+    : "";
+}
+
+document.addEventListener("keydown", (e) => {
+  const modalAbierto = document.getElementById("modal-producto").classList.contains("open");
+  if (!modalAbierto) return;
+
+  if (e.key === "Escape") cerrarModal();
+  if (e.key === "ArrowLeft") cambiarFotoModal(-1);
+  if (e.key === "ArrowRight") cambiarFotoModal(1);
+});
 
 renderFiltros();
 renderProductos();

@@ -7,6 +7,7 @@
   <title>Share • Sacrifice • Serve</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="icon" href="assets/logo-pan.png">
   <link
     href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap"
     rel="stylesheet"
@@ -84,6 +85,44 @@
       <p>© <span id="anio"></span> Todos los derechos reservados.</p>
     </div>
   </footer>
+
+  <!-- Modal de detalle del producto -->
+  <div id="modal-producto" class="modal" aria-hidden="true">
+    <div class="modal-backdrop" onclick="cerrarModal()"></div>
+    <div class="modal-content" role="dialog" aria-modal="true">
+      <button class="modal-close" onclick="cerrarModal()" aria-label="Cerrar">×</button>
+      
+      <div class="modal-grid">
+        <!-- Galería con flechas y miniaturas -->
+        <div class="modal-galeria">
+          <div class="modal-img-wrap">
+            <img id="modal-img" src="" alt="" />
+            <button id="modal-prev" class="carousel-btn prev" onclick="cambiarFotoModal(-1)" aria-label="Foto anterior">‹</button>
+            <button id="modal-next" class="carousel-btn next" onclick="cambiarFotoModal(1)" aria-label="Foto siguiente">›</button>
+            <span id="modal-contador" class="carousel-counter"></span>
+          </div>
+          <div id="modal-thumbs" class="modal-thumbs"></div>
+        </div>
+
+        <!-- Información y especificaciones -->
+        <div class="modal-info">
+          <span id="modal-cat" class="card-cat"></span>
+          <h2 id="modal-title" class="modal-title"></h2>
+          <p id="modal-price" class="modal-price"></p>
+          <p id="modal-desc" class="modal-desc"></p>
+
+          <ul id="modal-specs" class="modal-specs"></ul>
+
+          <div class="modal-footer">
+            <span id="modal-stock" class="card-stock"></span>
+            <a id="modal-ws" href="#" target="_blank" rel="noopener noreferrer" class="btn-ws">
+              Pedir por WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <script src="productos.js"></script>
   <script src="app.js"></script>

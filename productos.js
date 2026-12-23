@@ -5,9 +5,15 @@ const PRODUCTOS = [
     id: "K103",
     nombre: "Botella Modelo K103",
     categoria: "Botellas",
-    precio: 20000,
+    precio: 15990,
     stock: 10,
     descripcion: "Grabado láser en base: Share • Sacrifice • Serve.",
+    specs: [
+      "Acero inoxidable térmico de doble pared",
+      "Grabado láser permanente en la base",
+      "Diseño: Share • Sacrifice • Serve + pan partido",
+      "Tapa hermética antiderrames"
+    ],
     imagenes: [
       "assets/01-K103.png",
       "assets/02-K103.png",
@@ -22,9 +28,15 @@ const PRODUCTOS = [
     id: "K105",
     nombre: "Botella Modelo K105",
     categoria: "Botellas",
-    precio: 25000,
+    precio: 15990,
     stock: 10,
     descripcion: "Edición especial con isotipo de pan partido.",
+    specs: [
+      "Acero inoxidable térmico de doble pared",
+      "Grabado láser permanente en la base",
+      "Diseño: Share • Sacrifice • Serve + pan partido",
+      "Tapa hermética antiderrames"
+    ],
     imagenes: [
       "assets/01-K105.png",
       "assets/02-K105.png",
@@ -40,9 +52,15 @@ const PRODUCTOS = [
     id: "K106",
     nombre: "Botella Modelo K106",
     categoria: "Botellas",
-    precio: 25000,
+    precio: 15990,
     stock: 10,
     descripcion: "Base grabada en láser con diseño minimalista.",
+    specs: [
+      "Acero inoxidable térmico de doble pared",
+      "Grabado láser permanente en la base",
+      "Diseño: Share • Sacrifice • Serve + pan partido",
+      "Tapa hermética antiderrames"
+    ],
     imagenes: [
       "assets/01-K106.png",
       "assets/02-K106.png",
