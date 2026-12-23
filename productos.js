@@ -1,0 +1,54 @@
+const WHATSAPP_NUMBER = "56953155784"; 
+
+const PRODUCTOS = [
+  {
+    id: "K103",
+    nombre: "Botella Modelo K103",
+    categoria: "Botellas",
+    precio: 15990,
+    stock: 10,
+    descripcion: "Grabado láser en base: Share • Sacrifice • Serve.",
+    imagenes: [
+      "assets/01-K103.png",
+      "assets/02-K103.png",
+      "assets/03-K103.png",
+      "assets/04-K103.png",
+      "assets/05-K103.png",
+      "assets/06-K103.png",
+      "assets/07-K103.png"
+    ]
+  },
+  {
+    id: "K105",
+    nombre: "Botella Modelo K105",
+    categoria: "Botellas",
+    precio: 15990,
+    stock: 10,
+    descripcion: "Edición especial con isotipo de pan partido.",
+    imagenes: [
+      "assets/01-K105.png",
+      "assets/02-K105.png",
+      "assets/03-K105.png",
+      "assets/04-K105.png",
+      "assets/05-K105.png",
+      "assets/06-K105.png",
+      "assets/07-K105.png",
+      "assets/08-K105.png"
+    ]
+  },
+  {
+    id: "K106",
+    nombre: "Botella Modelo K106",
+    categoria: "Botellas",
+    precio: 15990,
+    stock: 10,
+    descripcion: "Base grabada en láser con diseño minimalista.",
+    imagenes: [
+      "assets/01-K106.png",
+      "assets/02-K106.png",
+      "assets/03-K106.png",
+      "assets/04-K106.png",
+      "assets/05-K106.png"
+    ]
+  }
+];

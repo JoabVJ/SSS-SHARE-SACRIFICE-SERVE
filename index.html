@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Share • Sacrifice • Serve</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#" class="brand">
+
+        <img src="assets/logo-pan.svg" alt="Logo pan partido" class="brand-logo" />
+        <div>
+          <span class="brand-title">SHARE • SACRIFICE • SERVE</span>
+          <span class="brand-subtitle">Partido &amp; Compartido</span>
+        </div>
+      </a>
+      <nav class="nav">
+        <a href="#catalogo">Catálogo</a>
+        <a href="#mision">Misión</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <p class="eyebrow">Lucas 24:35 • Juan 6:35</p>
+      <h1 class="hero-title">
+        Un símbolo creado para <em>partirse y compartir</em>.
+      </h1>
+      <p class="hero-text">
+        Cada pieza lleva el recordatorio del sustento que no se agota: saciar el hambre físico y alimentar el espíritu.
+      </p>
+      <a href="#catalogo" class="btn-primary">Explorar colección</a>
+    </div>
+  </section>
+
+  <!-- Catálogo -->
+  <main id="catalogo" class="container section">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">Colección</h2>
+        <p class="section-subtitle">
+          Edición limitada grabada en láser. Stock actualizado directamente.
+        </p>
+      </div>
+      <div id="filtros" class="filtros"></div>
+    </div>
+
+    <div id="grid-productos" class="grid"></div>
+  </main>
+
+  <!-- Misión -->
+  <section id="mision" class="mision">
+    <div class="container mision-inner">
+      <h2 class="mision-title">¿Por qué un pan partido en dos?</h2>
+      <p class="mision-text">
+        Como el maná en el desierto, creemos en la provisión diaria que alcanza cuando se comparte.
+        El pan entero se guarda; el pan partido se multiplica. Compartir, sacrificarse y servir son la base de todo lo que hacemos.
+      </p>
+      <p class="mision-quote">
+        “Yo soy el pan de vida; el que a mí viene, nunca tendrá hambre.” — Juan 6:35
+      </p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>Share • Sacrifice • Serve</p>
+      <p>© <span id="anio"></span> Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <script src="productos.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
