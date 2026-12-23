@@ -6,7 +6,7 @@ const PRODUCTOS = [
     nombre: "Botella Modelo K103",
     categoria: "Botellas",
     precio: 25000,
-    stock: 10,
+    // stock: 0,
     descripcion: "Grabado láser en base: Share • Sacrifice • Serve.",
     specs: [
       "Acero inoxidable térmico de doble pared",
@@ -34,7 +34,7 @@ const PRODUCTOS = [
     nombre: "Botella Modelo K105",
     categoria: "Botellas",
     precio: 20000,
-    stock: 10,
+    stock: 1,
     descripcion: "Edición especial con isotipo de pan partido.",
     specs: [
       "Acero inoxidable térmico de doble pared",
