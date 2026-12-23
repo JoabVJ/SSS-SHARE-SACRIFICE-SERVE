@@ -10,6 +10,14 @@ let categoriaActiva = "Todos";
 // Estado del modal
 let productoActual = null;
 let fotoModalIdx = 0;
+let varianteIdx = 0;
+
+function stockTotalProducto(p) {
+  if (p.variantes && p.variantes.length > 0) {
+    return p.variantes.reduce((sum, v) => sum + (v.stock || 0), 0);
+  }
+  return p.stock || 0;
+}
 
 function renderFiltros() {
   filtrosContainer.innerHTML = categorias
@@ -40,8 +48,20 @@ function renderProductos() {
 
   grid.innerHTML = lista
     .map((p) => {
-      const agotado = p.stock <= 0;
+      const total = stockTotalProducto(p);
+      const agotado = total <= 0;
       const portada = p.imagenes?.[0] || p.imagen;
+
+      const puntosColores = (p.variantes || [])
+        .map(
+          (v) => `
+          <span 
+            class="color-dot ${v.stock <= 0 ? "sin-stock" : ""}" 
+            style="background-color: ${v.hex};" 
+            title="${v.color}: ${v.stock > 0 ? `${v.stock} disp.` : "Agotado"}">
+          </span>`
+        )
+        .join("");
 
       return `
       <article class="card card-clickable" onclick="abrirModal('${p.id}')">
@@ -59,8 +79,9 @@ function renderProductos() {
             <span class="card-cat">${p.categoria}</span>
             <h3 class="card-title">${p.nombre}</h3>
             <p class="card-desc">${p.descripcion}</p>
+            <div class="card-colores">${puntosColores}</div>
             <span class="card-stock">
-              ${agotado ? "Sin stock por ahora" : `Disponibles: ${p.stock}`}
+              ${agotado ? "Sin stock por ahora" : `Stock total: ${total}`}
             </span>
           </div>
         </div>
@@ -78,35 +99,73 @@ function abrirModal(id) {
   if (!productoActual) return;
 
   fotoModalIdx = 0;
-  const agotado = productoActual.stock <= 0;
-  const mensaje = encodeURIComponent(
-    `Hola! Me interesa: ${productoActual.nombre} ($${productoActual.precio.toLocaleString("es-CL")}). ¿Tienes disponibilidad?`
-  );
+
+  // Selecciona automáticamente el primer color con stock disponible
+  const variantes = productoActual.variantes || [];
+  const primerDisponible = variantes.findIndex((v) => v.stock > 0);
+  varianteIdx = primerDisponible !== -1 ? primerDisponible : 0;
 
   document.getElementById("modal-cat").textContent = productoActual.categoria;
   document.getElementById("modal-title").textContent = productoActual.nombre;
   document.getElementById("modal-price").textContent = `$${productoActual.precio.toLocaleString("es-CL")}`;
   document.getElementById("modal-desc").textContent = productoActual.descripcion;
-  document.getElementById("modal-stock").textContent = agotado
-    ? "Sin stock por ahora"
-    : `Disponibles: ${productoActual.stock}`;
 
   const specsList = document.getElementById("modal-specs");
   specsList.innerHTML = (productoActual.specs || [])
     .map((s) => `<li>${s}</li>`)
     .join("");
 
-  const btnWs = document.getElementById("modal-ws");
-  btnWs.href = agotado ? "#" : `https://wa.me/${WHATSAPP_NUMBER}?text=${mensaje}`;
-  btnWs.textContent = agotado ? "Agotado" : "Pedir por WhatsApp";
-  btnWs.classList.toggle("disabled", agotado);
-
+  actualizarVarianteModal();
   actualizarFotoModal();
 
   const modal = document.getElementById("modal-producto");
   modal.classList.add("open");
   modal.setAttribute("aria-hidden", "false");
   document.body.style.overflow = "hidden";
+}
+
+function seleccionarColor(idx) {
+  varianteIdx = idx;
+  actualizarVarianteModal();
+}
+
+function actualizarVarianteModal() {
+  const variantes = productoActual.variantes || [];
+  const v = variantes[varianteIdx];
+  const colorNombre = document.getElementById("modal-color-nombre");
+  const coloresContainer = document.getElementById("modal-colores");
+  const stockSpan = document.getElementById("modal-stock");
+  const btnWs = document.getElementById("modal-ws");
+
+  if (!v) return;
+
+  colorNombre.textContent = v.color;
+
+  coloresContainer.innerHTML = variantes
+    .map(
+      (item, i) => `
+      <button 
+        type="button"
+        class="color-chip ${i === varianteIdx ? "activo" : ""} ${item.stock <= 0 ? "sin-stock" : ""}"
+        onclick="seleccionarColor(${i})">
+        <span class="color-dot" style="background-color: ${item.hex};"></span>
+        <span>${item.color} (${item.stock})</span>
+      </button>`
+    )
+    .join("");
+
+  const agotado = v.stock <= 0;
+  stockSpan.textContent = agotado
+    ? `Color ${v.color}: Agotado`
+    : `Disponibles en ${v.color}: ${v.stock}`;
+
+  const mensaje = encodeURIComponent(
+    `Hola! Me interesa: ${productoActual.nombre} en color ${v.color} ($${productoActual.precio.toLocaleString("es-CL")}). ¿Tienes disponibilidad?`
+  );
+
+  btnWs.href = agotado ? "#" : `https://wa.me/${WHATSAPP_NUMBER}?text=${mensaje}`;
+  btnWs.textContent = agotado ? "Sin stock en este color" : "Pedir por WhatsApp";
+  btnWs.classList.toggle("disabled", agotado);
 }
 
 function cerrarModal() {

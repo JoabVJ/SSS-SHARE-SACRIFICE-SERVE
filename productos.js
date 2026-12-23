@@ -14,6 +14,11 @@ const PRODUCTOS = [
       "Diseño: Share • Sacrifice • Serve + pan partido",
       "Tapa hermética antiderrames"
     ],
+    variantes: [
+      { color: "Negro", hex: "#1f1f1f", stock: 1 },
+      { color: "Blanco", hex: "#f5f5f5", stock: 0 },
+      { color: "Gris", hex: "#8e8e93", stock: 0 }
+    ],
     imagenes: [
       "assets/01-K103.png",
       "assets/02-K103.png",
@@ -60,6 +65,11 @@ const PRODUCTOS = [
       "Grabado láser permanente en la base",
       "Diseño: Share • Sacrifice • Serve + pan partido",
       "Tapa hermética antiderrames"
+    ],
+    variantes: [
+      { color: "Negro", hex: "#1f1f1f", stock: 6 },
+      { color: "Blanco", hex: "#f5f5f5", stock: 4 },
+      { color: "Azul", hex: "#2563eb", stock: 0 }
     ],
     imagenes: [
       "assets/01-K106.png",

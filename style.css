@@ -523,3 +523,71 @@ body {
     gap: 1.25rem;
   }
 }
+/* Puntitos de colores en tarjeta */
+.card-colores {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.7rem;
+}
+
+.color-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1px solid rgba(43, 36, 31, 0.25);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.color-dot.sin-stock {
+  opacity: 0.35;
+  position: relative;
+}
+
+/* Selector de colores en el modal */
+.modal-colores-wrap {
+  margin: 0.25rem 0;
+}
+
+.modal-colores-label {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+  margin-bottom: 0.5rem;
+}
+
+.modal-colores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.color-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.color-chip:hover {
+  border-color: var(--olive);
+}
+
+.color-chip.activo {
+  border-color: var(--olive);
+  background: rgba(60, 64, 53, 0.1);
+  font-weight: 600;
+}
+
+.color-chip.sin-stock {
+  opacity: 0.55;
+  text-decoration: line-through;
+}
