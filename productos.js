@@ -42,6 +42,9 @@ const PRODUCTOS = [
       "Diseño: Share • Sacrifice • Serve + pan partido",
       "Tapa hermética antiderrames"
     ],
+    variantes: [
+      { color: "Negro", hex: "#1f1f1f", stock: 10 } // Ajusta este número a tu stock real
+    ],
     imagenes: [
       "assets/01-K105.png",
       "assets/02-K105.png",
