@@ -7,6 +7,8 @@ if (anioSpan) anioSpan.textContent = new Date().getFullYear();
 const categorias = ["Todos", ...new Set(PRODUCTOS.map((p) => p.categoria))];
 let categoriaActiva = "Todos";
 
+const indiceFoto = {};
+
 function renderFiltros() {
   filtrosContainer.innerHTML = categorias
     .map(
@@ -28,6 +30,20 @@ function renderFiltros() {
   });
 }
 
+function cambiarFoto(id, direccion) {
+  const prod = PRODUCTOS.find((p) => p.id === id);
+  const fotos = prod.imagenes || [prod.imagen];
+  if (fotos.length <= 1) return;
+
+  const actual = indiceFoto[id] || 0;
+  indiceFoto[id] = (actual + direccion + fotos.length) % fotos.length;
+
+  const img = document.getElementById(`img-${id}`);
+  const contador = document.getElementById(`contador-${id}`);
+  if (img) img.src = fotos[indiceFoto[id]];
+  if (contador) contador.textContent = `${indiceFoto[id] + 1} / ${fotos.length}`;
+}
+
 function renderProductos() {
   const lista =
     categoriaActiva === "Todos"
@@ -37,6 +53,8 @@ function renderProductos() {
   grid.innerHTML = lista
     .map((p) => {
       const agotado = p.stock <= 0;
+      const fotos = p.imagenes || [p.imagen];
+      const idx = indiceFoto[p.id] || 0;
       const mensaje = encodeURIComponent(
         `Hola! Me interesa: ${p.nombre} ($${p.precio.toLocaleString("es-CL")}). ¿Tienes disponibilidad?`
       );
@@ -45,8 +63,17 @@ function renderProductos() {
       <article class="card">
         <div>
           <div class="card-img-wrap">
-            <img src="${p.imagen}" alt="${p.nombre}" class="card-img" loading="lazy" />
+            <img id="img-${p.id}" src="${fotos[idx]}" alt="${p.nombre}" class="card-img" loading="lazy" />
             ${agotado ? '<span class="badge-agotado">Agotado</span>' : ""}
+            ${
+              fotos.length > 1
+                ? `
+                <button class="carousel-btn prev" onclick="cambiarFoto('${p.id}', -1)" aria-label="Foto anterior">‹</button>
+                <button class="carousel-btn next" onclick="cambiarFoto('${p.id}', 1)" aria-label="Foto siguiente">›</button>
+                <span id="contador-${p.id}" class="carousel-counter">${idx + 1} / ${fotos.length}</span>
+                `
+                : ""
+            }
           </div>
           <div class="card-body">
             <span class="card-cat">${p.categoria}</span>

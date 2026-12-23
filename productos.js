@@ -5,7 +5,7 @@ const PRODUCTOS = [
     id: "K103",
     nombre: "Botella Modelo K103",
     categoria: "Botellas",
-    precio: 15990,
+    precio: 20000,
     stock: 10,
     descripcion: "Grabado láser en base: Share • Sacrifice • Serve.",
     imagenes: [
@@ -22,7 +22,7 @@ const PRODUCTOS = [
     id: "K105",
     nombre: "Botella Modelo K105",
     categoria: "Botellas",
-    precio: 15990,
+    precio: 25000,
     stock: 10,
     descripcion: "Edición especial con isotipo de pan partido.",
     imagenes: [
@@ -40,7 +40,7 @@ const PRODUCTOS = [
     id: "K106",
     nombre: "Botella Modelo K106",
     categoria: "Botellas",
-    precio: 15990,
+    precio: 25000,
     stock: 10,
     descripcion: "Base grabada en láser con diseño minimalista.",
     imagenes: [
