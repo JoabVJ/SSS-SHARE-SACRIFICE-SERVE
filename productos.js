@@ -117,7 +117,8 @@ const PRODUCTOS = [
       }
     ],
     imagenes: [
-      "assets/01-K106.png",
+      // "assets/01-K106.png",
+      "assets/01K106.png",
       "assets/02-K106.png",
       "assets/03-K106.png",
       "assets/04-K106.png",
