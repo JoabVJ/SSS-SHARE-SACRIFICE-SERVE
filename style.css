@@ -591,3 +591,48 @@ body {
   opacity: 0.55;
   text-decoration: line-through;
 }
+
+/* Selector de ediciones / diseños en el modal */
+.modal-disenos-wrap {
+  margin: 0.25rem 0;
+}
+
+.modal-disenos {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.diseno-chip {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  padding: 0.6rem 0.9rem;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.diseno-chip:hover {
+  border-color: var(--olive);
+}
+
+.diseno-chip.activo {
+  border-color: var(--olive);
+  background: rgba(60, 64, 53, 0.09);
+}
+
+.diseno-chip-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.diseno-chip-desc {
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+  margin-top: 0.1rem;
+}

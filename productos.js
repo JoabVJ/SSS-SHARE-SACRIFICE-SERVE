@@ -19,6 +19,20 @@ const PRODUCTOS = [
       { color: "Blanco", hex: "#f5f5f5", stock: 0 },
       { color: "Gris", hex: "#8e8e93", stock: 0 }
     ],
+    ediciones: [
+      {
+        nombre: "Personalizada (tu idea)",
+        descripcion: "Envíame tu diseño o idea por WhatsApp",
+        precioExtra: 0,
+        imagen: null // null = no cambia la foto actual
+      },
+      {
+        nombre: "Edición Pan Partido",
+        descripcion: "Diseño minimalista con el isotipo y frase",
+        precioExtra: 0,
+        imagen: "assets/02-K103.png" // Cambia por la foto real de tu diseño
+      }
+    ],
     imagenes: [
       "assets/01-K103.png",
       "assets/02-K103.png",
@@ -44,6 +58,20 @@ const PRODUCTOS = [
     ],
     variantes: [
       { color: "Negro", hex: "#1f1f1f", stock: 1 } 
+    ],
+    ediciones: [
+      {
+        nombre: "Personalizada (tu idea)",
+        descripcion: "Envíame tu diseño o idea por WhatsApp",
+        precioExtra: 0,
+        imagen: null
+      },
+      {
+        nombre: "Edición Limitada 01",
+        descripcion: "Diseño grabado listo para entrega",
+        precioExtra: 0,
+        imagen: "assets/02-K105.png"
+      }
     ],
     imagenes: [
       "assets/01-K105.png",
@@ -73,6 +101,20 @@ const PRODUCTOS = [
       { color: "Negro", hex: "#1f1f1f", stock: 6 },
       { color: "Blanco", hex: "#f5f5f5", stock: 4 },
       { color: "Azul", hex: "#2563eb", stock: 0 }
+    ],
+    ediciones: [
+      {
+        nombre: "Personalizada (tu idea)",
+        descripcion: "Envíame tu diseño o idea por WhatsApp",
+        precioExtra: 0,
+        imagen: null 
+      },
+      {
+        nombre: "Edición SEMPRE DESBRAVADOR 2027",
+        descripcion: "Diseño minimalista con el lema del Camporee Sudamericano 2027",
+        precioExtra: 0,
+        imagen: "assets/SEMPREDESBRAVADOR.png" 
+      }
     ],
     imagenes: [
       "assets/01-K106.png",

@@ -11,6 +11,7 @@ let categoriaActiva = "Todos";
 let productoActual = null;
 let fotoModalIdx = 0;
 let varianteIdx = 0;
+let edicionIdx = 0;
 
 function stockTotalProducto(p) {
   if (p.variantes && p.variantes.length > 0) {
@@ -99,15 +100,14 @@ function abrirModal(id) {
   if (!productoActual) return;
 
   fotoModalIdx = 0;
+  edicionIdx = 0;
 
-  // Selecciona automáticamente el primer color con stock disponible
   const variantes = productoActual.variantes || [];
   const primerDisponible = variantes.findIndex((v) => v.stock > 0);
   varianteIdx = primerDisponible !== -1 ? primerDisponible : 0;
 
   document.getElementById("modal-cat").textContent = productoActual.categoria;
   document.getElementById("modal-title").textContent = productoActual.nombre;
-  document.getElementById("modal-price").textContent = `$${productoActual.precio.toLocaleString("es-CL")}`;
   document.getElementById("modal-desc").textContent = productoActual.descripcion;
 
   const specsList = document.getElementById("modal-specs");
@@ -115,7 +115,7 @@ function abrirModal(id) {
     .map((s) => `<li>${s}</li>`)
     .join("");
 
-  actualizarVarianteModal();
+  actualizarOpcionesModal();
   actualizarFotoModal();
 
   const modal = document.getElementById("modal-producto");
@@ -126,41 +126,91 @@ function abrirModal(id) {
 
 function seleccionarColor(idx) {
   varianteIdx = idx;
-  actualizarVarianteModal();
+  actualizarOpcionesModal();
 }
 
-function actualizarVarianteModal() {
+function seleccionarEdicion(idx) {
+  edicionIdx = idx;
+  const ediciones = productoActual.ediciones || [];
+  const ed = ediciones[edicionIdx];
+
+  // Si la edición tiene una foto asociada dentro de la galería, salta a esa foto
+  if (ed && ed.imagen && productoActual.imagenes) {
+    const pos = productoActual.imagenes.indexOf(ed.imagen);
+    if (pos !== -1) {
+      fotoModalIdx = pos;
+      actualizarFotoModal();
+    }
+  }
+
+  actualizarOpcionesModal();
+}
+
+function actualizarOpcionesModal() {
   const variantes = productoActual.variantes || [];
   const v = variantes[varianteIdx];
+  const ediciones = productoActual.ediciones || [];
+  const ed = ediciones[edicionIdx];
+
+  const precioFinal = productoActual.precio + (ed?.precioExtra || 0);
+  document.getElementById("modal-price").textContent = `$${precioFinal.toLocaleString("es-CL")}`;
+
+  // Colores
   const colorNombre = document.getElementById("modal-color-nombre");
   const coloresContainer = document.getElementById("modal-colores");
+  if (v) {
+    colorNombre.textContent = v.color;
+    coloresContainer.innerHTML = variantes
+      .map(
+        (item, i) => `
+        <button 
+          type="button"
+          class="color-chip ${i === varianteIdx ? "activo" : ""} ${item.stock <= 0 ? "sin-stock" : ""}"
+          onclick="seleccionarColor(${i})">
+          <span class="color-dot" style="background-color: ${item.hex};"></span>
+          <span>${item.color} (${item.stock})</span>
+        </button>`
+      )
+      .join("");
+  }
+
+  // Ediciones / Diseños
+  const disenoNombre = document.getElementById("modal-diseno-nombre");
+  const disenosContainer = document.getElementById("modal-disenos");
+  if (disenoNombre && disenosContainer) {
+    if (ediciones.length > 0) {
+      disenoNombre.textContent = ed.nombre;
+      disenosContainer.innerHTML = ediciones
+        .map(
+          (item, i) => `
+          <button 
+            type="button"
+            class="diseno-chip ${i === edicionIdx ? "activo" : ""}"
+            onclick="seleccionarEdicion(${i})">
+            <span class="diseno-chip-title">${item.nombre}</span>
+            ${item.descripcion ? `<span class="diseno-chip-desc">${item.descripcion}</span>` : ""}
+          </button>`
+        )
+        .join("");
+    } else {
+      disenoNombre.textContent = "Estándar";
+      disenosContainer.innerHTML = "";
+    }
+  }
+
+  // Stock y WhatsApp
   const stockSpan = document.getElementById("modal-stock");
   const btnWs = document.getElementById("modal-ws");
+  const agotado = v ? v.stock <= 0 : false;
 
-  if (!v) return;
-
-  colorNombre.textContent = v.color;
-
-  coloresContainer.innerHTML = variantes
-    .map(
-      (item, i) => `
-      <button 
-        type="button"
-        class="color-chip ${i === varianteIdx ? "activo" : ""} ${item.stock <= 0 ? "sin-stock" : ""}"
-        onclick="seleccionarColor(${i})">
-        <span class="color-dot" style="background-color: ${item.hex};"></span>
-        <span>${item.color} (${item.stock})</span>
-      </button>`
-    )
-    .join("");
-
-  const agotado = v.stock <= 0;
   stockSpan.textContent = agotado
     ? `Color ${v.color}: Agotado`
     : `Disponibles en ${v.color}: ${v.stock}`;
 
+  const textoDiseno = ed ? ` | Diseño: ${ed.nombre}` : "";
+  const textoColor = v ? ` en color ${v.color}` : "";
   const mensaje = encodeURIComponent(
-    `Hola! Me interesa: ${productoActual.nombre} en color ${v.color} ($${productoActual.precio.toLocaleString("es-CL")}). ¿Tienes disponibilidad?`
+    `Hola! Me interesa: ${productoActual.nombre}${textoColor}${textoDiseno} ($${precioFinal.toLocaleString("es-CL")}). ¿Tienes disponibilidad?`
   );
 
   btnWs.href = agotado ? "#" : `https://wa.me/${WHATSAPP_NUMBER}?text=${mensaje}`;
