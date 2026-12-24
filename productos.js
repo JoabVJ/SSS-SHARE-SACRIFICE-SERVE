@@ -3,7 +3,7 @@ const WHATSAPP_NUMBER = "56953155784";
 const PRODUCTOS = [
   {
     id: "K103",
-    nombre: "Botella Modelo K103",
+    nombre: "Botella 650ml",
     categoria: "Botellas",
     precio: 25000,
     // stock: 0,
@@ -31,7 +31,7 @@ const PRODUCTOS = [
   },
   {
     id: "K105",
-    nombre: "Botella Modelo K105",
+    nombre: "Botella 500ml",
     categoria: "Botellas",
     precio: 20000,
     // stock: 1,
@@ -58,7 +58,7 @@ const PRODUCTOS = [
   },
   {
     id: "K106",
-    nombre: "Botella Modelo K106",
+    nombre: "Botella 600ml",
     categoria: "Botellas",
     precio: 25000,
     // stock: 10,
