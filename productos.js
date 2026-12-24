@@ -34,7 +34,7 @@ const PRODUCTOS = [
     nombre: "Botella Modelo K105",
     categoria: "Botellas",
     precio: 20000,
-    stock: 1,
+    // stock: 1,
     descripcion: "Edición especial con isotipo de pan partido.",
     specs: [
       "Acero inoxidable térmico de doble pared",
@@ -43,7 +43,7 @@ const PRODUCTOS = [
       "Tapa hermética antiderrames"
     ],
     variantes: [
-      { color: "Negro", hex: "#1f1f1f", stock: 10 } // Ajusta este número a tu stock real
+      { color: "Negro", hex: "#1f1f1f", stock: 1 } 
     ],
     imagenes: [
       "assets/01-K105.png",
@@ -61,7 +61,7 @@ const PRODUCTOS = [
     nombre: "Botella Modelo K106",
     categoria: "Botellas",
     precio: 25000,
-    stock: 10,
+    // stock: 10,
     descripcion: "Base grabada en láser con diseño minimalista.",
     specs: [
       "Acero inoxidable térmico de doble pared",
