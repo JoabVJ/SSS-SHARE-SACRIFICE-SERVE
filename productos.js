@@ -7,12 +7,12 @@ const PRODUCTOS = [
     categoria: "Botellas",
     precio: 25000,
     // stock: 0,
-    descripcion: "Grabado láser en base: Share • Sacrifice • Serve.",
+    descripcion: "Puedes personalizarla o escoger de las disponibles",
     specs: [
       "Acero inoxidable térmico de doble pared",
-      "Grabado láser permanente en la base",
-      "Diseño: Share • Sacrifice • Serve + pan partido",
-      "Tapa hermética antiderrames"
+      "Grabado láser personalizado permanente",
+      "Tapa hermética antiderrames",
+      "24 horas de frío y 12 horas de calor"
     ],
     variantes: [
       { color: "Negro", hex: "#1f1f1f", stock: 1 },
@@ -35,12 +35,12 @@ const PRODUCTOS = [
     categoria: "Botellas",
     precio: 20000,
     // stock: 1,
-    descripcion: "Edición especial con isotipo de pan partido.",
+    descripcion: "Puedes personalizarla o escoger de las disponibles",
     specs: [
       "Acero inoxidable térmico de doble pared",
-      "Grabado láser permanente en la base",
-      "Diseño: Share • Sacrifice • Serve + pan partido",
-      "Tapa hermética antiderrames"
+      "Grabado láser personalizado permanente",
+      "Tapa hermética antiderrames",
+      "24 horas de frío y 12 horas de calor"
     ],
     variantes: [
       { color: "Negro", hex: "#1f1f1f", stock: 1 } 
@@ -62,12 +62,12 @@ const PRODUCTOS = [
     categoria: "Botellas",
     precio: 25000,
     // stock: 10,
-    descripcion: "Base grabada en láser con diseño minimalista.",
+    descripcion: "Puedes personalizarla o escoger de las disponibles",
     specs: [
       "Acero inoxidable térmico de doble pared",
-      "Grabado láser permanente en la base",
-      "Diseño: Share • Sacrifice • Serve + pan partido",
-      "Tapa hermética antiderrames"
+      "Grabado láser personalizado permanente",
+      "Tapa hermética antiderrames",
+      "24 horas de frío y 12 horas de calor"
     ],
     variantes: [
       { color: "Negro", hex: "#1f1f1f", stock: 6 },
