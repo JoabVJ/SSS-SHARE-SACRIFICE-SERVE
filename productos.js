@@ -121,7 +121,8 @@ const PRODUCTOS = [
       "assets/02-K106.png",
       "assets/03-K106.png",
       "assets/04-K106.png",
-      "assets/05-K106.png"
+      "assets/05-K106.png",
+      "assets/SEMPREDESBRAVADOR.png"
     ]
   }
 ];
