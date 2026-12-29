@@ -15,7 +15,7 @@ const PRODUCTOS = [
       "24 horas de frío y 12 horas de calor"
     ],
     variantes: [
-      { color: "Negro", hex: "#1f1f1f", stock: 1 },
+      { color: "Negro", hex: "#1f1f1f", stock: 0 },
       { color: "Blanco", hex: "#f5f5f5", stock: 0 },
       { color: "Gris", hex: "#8e8e93", stock: 0 }
     ],
@@ -57,7 +57,7 @@ const PRODUCTOS = [
       "24 horas de frío y 12 horas de calor"
     ],
     variantes: [
-      { color: "Negro", hex: "#1f1f1f", stock: 1 } 
+      { color: "Negro", hex: "#1f1f1f", stock: 0 } 
     ],
     ediciones: [
       {
@@ -98,8 +98,8 @@ const PRODUCTOS = [
       "24 horas de frío y 12 horas de calor"
     ],
     variantes: [
-      { color: "Negro", hex: "#1f1f1f", stock: 6 },
-      { color: "Blanco", hex: "#f5f5f5", stock: 4 },
+      { color: "Negro", hex: "#1f1f1f", stock: 0 },
+      { color: "Blanco", hex: "#f5f5f5", stock: 3 },
       { color: "Azul", hex: "#2563eb", stock: 0 }
     ],
     ediciones: [
